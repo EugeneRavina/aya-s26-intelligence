@@ -1,0 +1,586 @@
+// The scanner's pages. Colours come from intel.scss.
+.page {
+  height: 100%;
+  overflow: auto;
+  background: var(--ai-bg);
+  color: var(--ai-ink);
+  font-family: var(--ai-font) !important;
+  font-size: 14px;
+  line-height: 1.4;
+
+  // Parts shared with AYA take the same colours
+  --color-text: var(--ai-ink);
+  --color-border: var(--ai-line);
+  --color-bg-container: var(--ai-surface);
+  --color-primary: var(--ai-primary);
+  --color-primary-bg: var(--ai-tint);
+
+  h1,
+  h2 {
+    margin: 0;
+    font-family: var(--ai-display);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 19px;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  button,
+  select,
+  input {
+    font-family: var(--ai-font) !important;
+    color: var(--ai-ink);
+  }
+
+  button {
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.55;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ai-primary);
+    outline-offset: 2px;
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 24px 28px;
+  max-width: 1240px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  p {
+    margin-top: 4px;
+  }
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.muted {
+  color: var(--ai-muted);
+}
+
+.small {
+  font-size: 13px;
+}
+
+.primary,
+.quiet,
+.select,
+.search {
+  min-height: 38px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.page button.primary {
+  padding: 0 20px;
+  border: 0;
+  background: var(--ai-primary);
+  color: var(--ai-on-primary);
+  font-weight: 700;
+}
+
+.quiet {
+  padding: 0 16px;
+  border: 1.5px solid var(--ai-border);
+  background: var(--ai-surface);
+  font-weight: 700;
+}
+
+.select,
+.search {
+  padding: 0 14px;
+  border: 1.5px solid var(--ai-border);
+  background: var(--ai-surface);
+}
+
+.search {
+  flex: 0 1 300px;
+  min-width: 180px;
+  user-select: text;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--ai-surface);
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.wide {
+  flex: 3 1 460px;
+}
+
+.narrow {
+  flex: 1 1 250px;
+}
+
+.stat {
+  flex: 1 1 170px;
+  gap: 4px;
+
+  strong {
+    font-family: var(--ai-display);
+    font-size: 28px;
+    line-height: 1.15;
+  }
+}
+
+.link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 700;
+
+  .page & {
+    color: var(--ai-primary);
+  }
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1.5px solid var(--ai-border);
+  border-radius: 999px;
+  background: var(--ai-surface);
+  font-size: 13px;
+  font-weight: 700;
+
+  &.on {
+    border-color: var(--ai-ink);
+    background: var(--ai-ink);
+
+    .page & {
+      color: var(--ai-surface);
+    }
+  }
+}
+
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.phone {
+  background: var(--ai-phone-bg);
+  color: var(--ai-phone-ink);
+}
+
+.identified {
+  background: var(--ai-ok-bg);
+  color: var(--ai-ok-ink);
+}
+
+.unknown {
+  border-color: var(--ai-unknown);
+}
+
+// The square that stands for an app on the home page
+.square {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  border: 1.5px solid transparent;
+
+  &.phone {
+    background: var(--ai-phone);
+  }
+
+  &.identified {
+    background: var(--ai-identified);
+  }
+
+  &.unknown {
+    border-color: var(--ai-unknown);
+  }
+
+  &.dim {
+    opacity: 0.15;
+  }
+}
+
+.census {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1.5px solid var(--ai-line);
+    border-radius: 12px;
+    background: var(--ai-surface);
+    font-size: 13px;
+
+    &[aria-pressed='true'] {
+      border-color: var(--ai-primary);
+    }
+
+    strong {
+      font-size: 16px;
+    }
+  }
+}
+
+.listRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--ai-line);
+}
+
+button.listRow {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--ai-line);
+  background: none;
+  text-align: left;
+
+  &:hover {
+    background: var(--ai-tint);
+  }
+}
+
+.grow {
+  flex: 1 1 180px;
+  min-width: 0;
+  // Service names are long and have no spaces
+  overflow-wrap: anywhere;
+}
+
+.figure {
+  min-width: 80px;
+  text-align: right;
+}
+
+.track {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--ai-track);
+
+  i {
+    display: block;
+    height: 100%;
+    background: var(--ai-primary);
+
+    &:first-child {
+      border-radius: 5px 0 0 5px;
+    }
+
+    &:last-child {
+      border-radius: 0 5px 5px 0;
+    }
+
+    &:only-child {
+      border-radius: 5px;
+    }
+  }
+
+  i.mobile {
+    background: var(--ai-mobile);
+  }
+
+  i.other {
+    background: var(--ai-unknown);
+  }
+}
+
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+}
+
+.key {
+  display: flex;
+  gap: 14px;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tile {
+  flex: 1 1 110px;
+  padding: 12px 14px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: var(--ai-surface);
+  text-align: left;
+
+  strong {
+    display: block;
+    font-family: var(--ai-display);
+    font-size: 24px;
+  }
+
+  &.on {
+    border-color: var(--ai-primary);
+  }
+}
+
+.card .tile {
+  background: var(--ai-tint);
+}
+
+// A list with its chosen item beside it
+.split {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.list {
+  flex: 1;
+  padding: 14px 12px;
+  overflow-x: auto;
+}
+
+.side {
+  position: sticky;
+  top: 12px;
+  flex: 0 0 300px;
+  max-height: calc(100vh - 90px);
+  overflow: auto;
+  user-select: text;
+  overflow-wrap: anywhere;
+
+  > * {
+    flex-shrink: 0;
+  }
+
+  h3 {
+    font-size: 16px;
+
+    > span {
+      display: flex;
+      flex-wrap: wrap;
+
+      > span {
+        flex-basis: 100%;
+        font-size: 13px;
+      }
+    }
+  }
+
+  h4 {
+    margin: 10px 0 4px;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 8px;
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  thead th {
+    padding-top: 0;
+    color: var(--ai-muted);
+    font-size: 12px;
+    font-weight: 500;
+
+    button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font-size: inherit;
+    }
+  }
+
+  tbody tr {
+    border-top: 1px solid var(--ai-line);
+    cursor: pointer;
+
+    &:hover,
+    &.chosen {
+      background: var(--ai-tint);
+    }
+  }
+
+  .numeric {
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+
+  > span:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.error {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--color-error, #ff4d4f);
+}
+
+.banner {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ai-surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+// A table reused from the plain list of all processes or services
+.plain {
+  display: flex;
+  max-height: calc(100vh - 230px);
+  min-height: 300px;
+}
+
+@media (max-width: 1200px) {
+  .side {
+    flex-basis: 250px;
+  }
+}
+
+// Wide enough that package names are not broken in the middle of a word
+.table .name {
+  min-width: 210px;
+}

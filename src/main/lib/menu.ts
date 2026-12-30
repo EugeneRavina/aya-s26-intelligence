@@ -13,6 +13,7 @@ import * as updater from 'share/main/lib/updater'
 import { getUserDataPath, handleEvent } from 'share/main/lib/util'
 import { isDev } from 'share/common/util'
 import * as language from 'share/main/lib/language'
+import { scanMenuItem } from './intel/scanMenu'
 
 function getTemplate(): MenuItemConstructorOptions[] {
   const hideMenu = isMac
@@ -93,6 +94,10 @@ function getTemplate(): MenuItemConstructorOptions[] {
   const tools = {
     label: t('tools'),
     submenu: [
+      scanMenuItem,
+      {
+        type: 'separator',
+      },
       {
         label: t('deviceManager'),
         click() {

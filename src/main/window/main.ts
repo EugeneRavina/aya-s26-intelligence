@@ -29,10 +29,10 @@ export function showWin() {
 
   win = window.create({
     name: 'main',
-    minWidth: 960,
+    minWidth: 1100,
     minHeight: 640,
-    width: 960,
-    height: 640,
+    width: 1280,
+    height: 820,
     menu: true,
   })
 

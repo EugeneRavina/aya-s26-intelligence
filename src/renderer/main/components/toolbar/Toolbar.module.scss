@@ -1,7 +1,160 @@
-.container {
+.sidebar {
   position: absolute;
-  left: 0;
   top: 0;
-  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 216px;
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 12px 12px;
+  background: var(--ai-side);
+  color: #fff;
+  font-family: var(--ai-font);
+  font-size: 14px;
+
+  button,
+  select {
+    font-family: var(--ai-font) !important;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 1px;
+    }
+  }
+}
+
+.brand {
+  padding: 0 10px;
+  font-family: var(--ai-display);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.device {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--ai-side-card);
+
+  select {
+    width: 100%;
+    min-height: 30px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+
+  option {
+    color: #000;
+    background: #fff;
+  }
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ai-side-ink);
+  font-size: 13px;
+
+  span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ai-side-muted);
+  }
+
+  span.connected {
+    border-color: #5ee0b5;
+    background: #5ee0b5;
+  }
+}
+
+.deviceActions {
+  display: flex;
+  gap: 6px;
+
+  button {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 6px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+}
+
+.menu {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  > * {
+    flex-shrink: 0;
+  }
+}
+
+.item,
+.group,
+.theme {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ai-side-ink);
+  font-size: 14px;
+  text-align: left;
+}
+
+.item:hover,
+.theme:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.item.on {
+  background: var(--ai-side-on);
+  color: var(--ai-side-on-ink);
+  font-weight: 700;
+}
+
+.group {
+  margin-top: 10px;
+  justify-content: space-between;
+  color: var(--ai-side-muted);
+  font-size: 13px;
+
+  span {
+    display: flex;
+    transition: transform 0.15s;
+  }
+
+  span.open {
+    transform: rotate(90deg);
+  }
+}
+
+.theme {
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
 }

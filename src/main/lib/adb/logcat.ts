@@ -5,6 +5,7 @@ import { getDeviceStore, getPidNames, setDeviceStore } from './base'
 import uniqId from 'licia/uniqId'
 import * as window from 'share/main/lib/window'
 import { handleEvent } from 'share/main/lib/util'
+import { isReadOnly } from '../intel/policy'
 import {
   IpcCloseLogcat,
   IpcOpenLogcat,
@@ -56,7 +57,8 @@ const logcats: types.PlainObj<Logcat> = {}
 const openLogcat: IpcOpenLogcat = async function (deviceId) {
   const device = await client.getDevice(deviceId)
   const reader = await device.openLogcat({
-    clear: true,
+    // Clearing would erase the phone's log history
+    clear: !isReadOnly,
   })
   const logcat = new Logcat(reader)
   await logcat.init(deviceId)

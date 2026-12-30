@@ -1,0 +1,97 @@
+// Colours and fonts of the scanner's look, for the light and the dark theme
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2')
+    format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113;
+}
+
+:root {
+  --ai-font: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --ai-display: 'Bricolage Grotesque', var(--ai-font);
+  --ai-bg: #eef0fa;
+  --ai-surface: #ffffff;
+  --ai-ink: #1b1f3b;
+  --ai-muted: #55597a;
+  --ai-line: #e6e7f6;
+  --ai-border: #c6c8e6;
+  --ai-tint: #eef0fa;
+  --ai-track: #e6e7f6;
+  --ai-primary: #3d39d6;
+  --ai-on-primary: #ffffff;
+  --ai-mobile: #d0568a;
+  --ai-phone: #8582e8;
+  --ai-identified: #0f7c6c;
+  --ai-unknown: #5b5f88;
+  --ai-ok-bg: #ddf3ee;
+  --ai-ok-ink: #0b5e52;
+  --ai-phone-bg: #e8e7fc;
+  --ai-phone-ink: #2f2c8c;
+  --ai-side: #232063;
+  --ai-side-card: #34308a;
+  --ai-side-ink: #dedcf8;
+  --ai-side-muted: #bdbbea;
+  --ai-side-on: #ffffff;
+  --ai-side-on-ink: #232063;
+}
+
+.-theme-with-dark-background {
+  --ai-bg: #15142e;
+  --ai-surface: #201f45;
+  --ai-ink: #ededfb;
+  --ai-muted: #acabd3;
+  --ai-line: #33316a;
+  --ai-border: #4a4886;
+  --ai-tint: #2a2958;
+  --ai-track: #33316a;
+  --ai-primary: #8b87ff;
+  --ai-on-primary: #12113a;
+  --ai-mobile: #d4588d;
+  --ai-phone: #6f6bd6;
+  --ai-identified: #3ccbae;
+  --ai-unknown: #b9b8dc;
+  --ai-ok-bg: #123f3a;
+  --ai-ok-ink: #7fe3cc;
+  --ai-phone-bg: #34327a;
+  --ai-phone-ink: #d5d3ff;
+  --ai-side: #0f0e24;
+  --ai-side-card: #22204c;
+  --ai-side-on: #ededfb;
+  --ai-side-on-ink: #15142e;
+}

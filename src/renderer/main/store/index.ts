@@ -16,7 +16,7 @@ import { IDevice } from 'common/types'
 class Store extends BaseStore {
   devices: IDevice[] = []
   device: IDevice | null = null
-  panel: string = 'overview'
+  panel: string = 'home'
   settings = new Settings()
   application = new Application()
   process = new Process()
@@ -59,7 +59,8 @@ class Store extends BaseStore {
   private async init() {
     const panel = await main.getMainStore('panel')
     if (panel) {
-      runInAction(() => (this.panel = panel))
+      // The single Scan tab was split into several pages
+      runInAction(() => (this.panel = panel === 'scan' ? 'home' : panel))
     }
 
     const device = await main.getMainStore('device')

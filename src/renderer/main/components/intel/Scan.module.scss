@@ -1,0 +1,271 @@
+.body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.summary,
+.error {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.error {
+  color: var(--color-error, #ff4d4f);
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.empty {
+  flex: 1;
+  padding: 24px;
+  text-align: center;
+}
+
+.tableScroll {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 3px 8px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  td {
+    max-width: 340px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  th {
+    position: sticky;
+    top: 0;
+    cursor: pointer;
+    user-select: none;
+    background: var(--color-bg-container);
+  }
+
+  tbody tr:hover {
+    background: rgba(127, 127, 127, 0.15);
+  }
+
+  .numeric {
+    text-align: right;
+  }
+
+  tbody tr.selected {
+    background: var(--color-primary-bg);
+  }
+}
+
+.numeric {
+  text-align: right;
+}
+
+.details {
+  width: 340px;
+  flex-shrink: 0;
+  overflow: auto;
+  padding: 8px 12px;
+  border-left: 1px solid var(--color-border);
+  user-select: text;
+  overflow-wrap: anywhere;
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 13px;
+  }
+
+  h4 {
+    margin: 12px 0 4px;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 16px;
+  }
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 8px;
+  margin: 0;
+
+  dt {
+    opacity: 0.65;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.app {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+
+  img {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+}
+
+.package {
+  opacity: 0.55;
+  font-weight: normal;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(127, 127, 127, 0.12);
+
+  progress {
+    flex: 1;
+    max-width: 280px;
+    accent-color: var(--color-primary);
+  }
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.hint {
+  margin-left: auto;
+  opacity: 0.65;
+}
+
+.section {
+  h3 {
+    margin: 0;
+    padding: 8px 8px 4px;
+    font-size: 13px;
+
+    span {
+      margin-left: 8px;
+      font-weight: normal;
+      opacity: 0.65;
+    }
+  }
+
+  p {
+    margin: 0;
+    padding: 0 8px 4px;
+    opacity: 0.65;
+  }
+}
+
+// The same column widths in every section, so that the details line up
+.section table {
+  table-layout: fixed;
+
+  td:first-child {
+    width: 55%;
+  }
+
+  td {
+    max-width: none;
+  }
+}
+
+// A label and value that stay together in the two-column list
+.pair {
+  display: contents;
+}
+
+// Magnitude only: one colour, the value beside it in ordinary text
+.barCell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+// Fixed, so that every bar starts at the same place
+.barValue {
+  min-width: 64px;
+}
+
+.barTrack {
+  width: 90px;
+  height: 8px;
+  flex-shrink: 0;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  min-width: 1px;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-primary);
+}
+
+.identity {
+  margin-top: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-border);
+
+  p {
+    margin: 4px 0;
+  }
+
+  .hint {
+    margin-left: 0;
+  }
+
+  .error {
+    padding: 0;
+    border: none;
+  }
+}
+
+.allow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  button {
+    padding: 3px 8px;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+}

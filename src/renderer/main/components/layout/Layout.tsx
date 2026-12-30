@@ -29,7 +29,6 @@ import toBool from 'licia/toBool'
 import ImageViewer from 'luna-image-viewer'
 import DomViewer from 'luna-dom-viewer'
 import isEmpty from 'licia/isEmpty'
-import filter from 'licia/filter'
 import LunaSplitPane, { LunaSplitPaneItem } from 'luna-split-pane/react'
 
 export default observer(function Layout() {
@@ -272,11 +271,6 @@ function transformHierarchy(hierarchy: Document, windowHierarchy: string) {
       el.appendChild(hierarchy.createTextNode(text))
     } else {
       each(el.childNodes, (child) => transformRecursively(child as Element))
-      // for xpath
-      ;(el as any).children = filter(
-        el.childNodes,
-        (child) => child.nodeType === 1
-      )
     }
   }
 

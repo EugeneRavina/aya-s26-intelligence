@@ -10,6 +10,7 @@ import LunaToolbar, {
 import { useEffect, useRef, useState } from 'react'
 import { t } from 'common/util'
 import toEl from 'licia/toEl'
+import escape from 'licia/escape'
 import LunaDataGrid from 'luna-data-grid/react'
 import map from 'licia/map'
 import store from '../../store'
@@ -54,7 +55,9 @@ export default observer(function Webview() {
                 map(webviews, (webview: any) => {
                   const title = webview.faviconUrl
                     ? toEl(
-                        `<span><img src="${webview.faviconUrl}" />${webview.title}</span>`
+                        `<span><img src="${escape(webview.faviconUrl)}" />${escape(
+                          webview.title
+                        )}</span>`
                       )
                     : webview.title
 

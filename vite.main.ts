@@ -5,6 +5,8 @@ import { alias } from './vite.config'
 
 const builtins = builtinModules.filter((e) => !e.startsWith('_'))
 builtins.push('electron', ...builtins.map((m) => `node:${m}`))
+// Only exists with the "node:" prefix, so the list above misses it
+builtins.push('node:sqlite')
 
 export default defineConfig({
   build: {

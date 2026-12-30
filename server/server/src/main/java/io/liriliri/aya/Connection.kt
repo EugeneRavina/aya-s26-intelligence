@@ -63,6 +63,7 @@ class Connection(private val client: LocalSocket) : Thread() {
             "startFileServer" -> {
                 val port = HttpFileServerManager.start()
                 result.put("port", port)
+                result.put("token", HttpFileServerManager.token)
             }
 
             "isFileServerRunning" -> {
@@ -75,7 +76,7 @@ class Connection(private val client: LocalSocket) : Thread() {
             }
         }
 
-        Log.i(TAG, "Response: $result")
+        Log.i(TAG, "Handled: $method")
         Wire.Response.newBuilder().setId(id).setResult(result.toString()).build()
             .writeDelimitedTo(client.outputStream)
     }

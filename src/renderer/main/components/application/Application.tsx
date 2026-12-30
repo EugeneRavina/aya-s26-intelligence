@@ -33,6 +33,7 @@ import defaultIcon from '../../../assets/default-icon.png'
 import contextMenu from 'share/renderer/lib/contextMenu'
 import dateFormat from 'licia/dateFormat'
 import toEl from 'licia/toEl'
+import escape from 'licia/escape'
 import DataGrid from 'luna-data-grid'
 import { useWindowResize } from 'share/renderer/lib/hooks'
 import fileSize from 'licia/fileSize'
@@ -323,9 +324,10 @@ export default observer(function Application() {
             return {
               info,
               label: toEl(
-                `<span><img src="${info.icon || defaultIcon}" />${
+                // App names come from the phone and are not trusted as HTML
+                `<span><img src="${info.icon || defaultIcon}" />${escape(
                   info.label
-                }</span>`
+                )}</span>`
               ),
               packageName: info.packageName,
               versionName: info.versionName,

@@ -1,3 +1,6 @@
+import type { IScanInfo, IScanView } from '../main/lib/intel/types'
+import type { IComparison } from '../main/lib/intel/history/types'
+import type { IResearch } from '../main/lib/intel/research/types'
 export interface IDevice {
   id: string
   name: string
@@ -170,5 +173,16 @@ export type IpcGetProcesses = (deviceId: string) => Promise<IProcess[]>
 export type IpcGetFileUrl = (
   deviceId: string,
   path: string,
-  port?: number
+  serverUrl?: string
 ) => Promise<string>
+
+export type IpcListScans = () => Promise<IScanInfo[]>
+export type IpcReadScan = (id: string) => Promise<IScanView>
+export type IpcRunScan = (deviceId: string) => Promise<string>
+export type IpcOpenScanFolder = () => Promise<void>
+export type IpcCompareScans = (
+  fromId: string,
+  toId: string
+) => Promise<IComparison>
+export type IpcReadResearch = () => Promise<Record<string, IResearch>>
+export type IpcLookupPlay = (packageName: string) => Promise<IResearch>

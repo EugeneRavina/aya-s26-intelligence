@@ -20,6 +20,7 @@ import singleton from 'licia/singleton'
 import map from 'licia/map'
 import defaultIcon from '../../../assets/default-icon.png'
 import toEl from 'licia/toEl'
+import escape from 'licia/escape'
 import contain from 'licia/contain'
 import find from 'licia/find'
 import DataGrid from 'luna-data-grid'
@@ -69,9 +70,9 @@ export default observer(function Process() {
           if (info) {
             const icon = info.icon || defaultIcon
             const name = toEl(
-              `<span><img src="${icon}" />${process.name.replace(
-                info.packageName,
-                info.label
+              // App names come from the phone and are not trusted as HTML
+              `<span><img src="${icon}" />${escape(
+                process.name.replace(info.packageName, info.label)
               )}</span>`
             )
             return {

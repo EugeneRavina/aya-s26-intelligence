@@ -7,14 +7,22 @@ import java.io.File
 import java.io.FileInputStream
 import java.net.ServerSocket
 import java.net.URLDecoder
+import java.security.MessageDigest
+import java.security.SecureRandom
 
-class HttpFileServer(port: Int) : NanoHTTPD(port) {
+class HttpFileServer(port: Int, private val token: String) : NanoHTTPD("127.0.0.1", port) {
     private companion object {
         private const val TAG = "Aya.HttpFileServer"
     }
 
     override fun serve(session: IHTTPSession): Response {
-        val rawPath = session.uri
+        // Requests must look like /<token>/<file path>
+        val given = session.uri.removePrefix("/").substringBefore('/')
+        if (!MessageDigest.isEqual(given.toByteArray(), token.toByteArray())) {
+            return newFixedLengthResponse(Status.FORBIDDEN, "text/plain", "Forbidden")
+        }
+
+        val rawPath = session.uri.removePrefix("/$given")
         val decoded = URLDecoder.decode(rawPath, "UTF-8")
         val target = File(decoded)
 
@@ -70,13 +78,20 @@ object HttpFileServerManager {
     @Volatile
     private var server: HttpFileServer? = null
 
+    // Secret for this helper process, given to the PC when the server starts
+    val token: String by lazy {
+        val bytes = ByteArray(16)
+        SecureRandom().nextBytes(bytes)
+        bytes.joinToString("") { "%02x".format(it) }
+    }
+
     @Synchronized
     fun start(): Int {
         stop()
         var port = 9001
         repeat(100) {
             if (isPortAvailable(port)) {
-                val srv = HttpFileServer(port)
+                val srv = HttpFileServer(port, token)
                 srv.start(NanoHTTPD.SOCKET_READ_TIMEOUT, false)
                 server = srv
                 return port
