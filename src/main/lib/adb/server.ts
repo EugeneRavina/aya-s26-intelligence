@@ -123,12 +123,12 @@ const getPackageInfos: IpcGetPackageInfos = singleton(async function (
     packageNames,
   })
   const { packageInfos } = result
-  const serverPort = await getFileServerPort(deviceId)
+  const serverUrl = await getFileServerUrl(deviceId)
   if (!isEmpty(packageInfos)) {
     for (let i = 0, len = packageInfos.length; i < len; i++) {
       const info: IPackageInfo = packageInfos[i]
       if (info.icon) {
-        info.icon = await getFileUrl(deviceId, info.icon, serverPort)
+        info.icon = await getFileUrl(deviceId, info.icon, serverUrl)
       }
     }
     if (isUndef(packageInfos[0].appSize)) {
@@ -186,27 +186,32 @@ const getPackageDiskStats = async function (deviceId: string) {
   return packageDiskStats
 }
 
-const getFileServerPort = singleton(async function (deviceId): Promise<number> {
+// The base URL includes the secret token the file server requires
+const getFileServerUrl = singleton(async function (deviceId): Promise<string> {
   const client = await getAyaClient(deviceId)
-  let port = getDeviceStore(deviceId, 'fileServerPort')
-  if (port) {
+  let url = getDeviceStore(deviceId, 'fileServerUrl')
+  if (url) {
     const { running } = await client.sendMessage('isFileServerRunning')
     if (running) {
-      return port
+      return url
     }
   }
-  const result = await client.sendMessage('startFileServer')
-  port = await forwardTcp(deviceId, `tcp:${result.port}`)
-  setDeviceStore(deviceId, 'fileServerPort', port)
-  return port
+  const { port, token } = await client.sendMessage('startFileServer')
+  if (!token) {
+    throw new Error('The phone is running an old AYA helper: restart the phone')
+  }
+  const localPort = await forwardTcp(deviceId, `tcp:${port}`)
+  url = `http://127.0.0.1:${localPort}/${token}`
+  setDeviceStore(deviceId, 'fileServerUrl', url)
+  return url
 })
 
-const getFileUrl: IpcGetFileUrl = async function (deviceId, path, port) {
-  if (!port) {
-    port = await getFileServerPort(deviceId)
+const getFileUrl: IpcGetFileUrl = async function (deviceId, path, serverUrl) {
+  if (!serverUrl) {
+    serverUrl = await getFileServerUrl(deviceId)
   }
 
-  return `http://127.0.0.1:${port}${encodeURI(path)}`
+  return `${serverUrl}${encodeURI(path)}`
 }
 
 export async function init(c: Client) {

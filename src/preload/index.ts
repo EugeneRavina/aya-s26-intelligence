@@ -1,6 +1,6 @@
 import { contextBridge } from 'electron'
 import mainObj from './main'
-import nodeObj from 'share/preload/node'
+import nodeObj from './node'
 import preloadObj from 'share/preload/preload'
 
 contextBridge.exposeInMainWorld('preload', preloadObj)

@@ -170,5 +170,5 @@ export type IpcGetProcesses = (deviceId: string) => Promise<IProcess[]>
 export type IpcGetFileUrl = (
   deviceId: string,
   path: string,
-  port?: number
+  serverUrl?: string
 ) => Promise<string>

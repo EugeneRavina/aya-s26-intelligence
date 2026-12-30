@@ -1,3 +1,5 @@
+// Must stay first: it guards every IPC handler registered after it
+import './lib/intel/readOnly'
 import { app } from 'electron'
 import * as menu from './lib/menu'
 import * as main from './window/main'

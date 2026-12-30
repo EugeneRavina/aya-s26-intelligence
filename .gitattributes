@@ -1,0 +1,2 @@
+# Keep the Gradle wrapper script usable by bash on Windows checkouts
+server/gradlew text eol=lf
