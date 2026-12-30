@@ -8,7 +8,7 @@ import java.io.FileInputStream
 import java.net.ServerSocket
 import java.net.URLDecoder
 
-class HttpFileServer(port: Int) : NanoHTTPD(port) {
+class HttpFileServer(port: Int) : NanoHTTPD("127.0.0.1", port) {
     private companion object {
         private const val TAG = "Aya.HttpFileServer"
     }
